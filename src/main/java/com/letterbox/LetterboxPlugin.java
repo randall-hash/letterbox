@@ -123,8 +123,9 @@ public class LetterboxPlugin extends Plugin
 	}
 
 	/**
-	 * Sizes the game engine component to the configured target (clamped to the holder) and centers
-	 * it, leaving the ClientPanel's black background showing in the margins.
+	 * Sizes the game engine component to the configured target (clamped to the holder) and places it
+	 * at the configured horizontal/vertical position, leaving the ClientPanel's black background
+	 * showing in the margins.
 	 */
 	private void applyBounds()
 	{
@@ -142,8 +143,12 @@ public class LetterboxPlugin extends Plugin
 
 		final int w = Math.min(config.targetWidth(), holderW);
 		final int h = Math.min(config.targetHeight(), holderH);
-		final int x = (holderW - w) / 2;
-		final int y = (holderH - h) / 2;
+		// Place the play area within the free space by the configured percentages (50% = centered).
+		// Clamped here too, since @Range only constrains the settings UI, not a hand-edited profile.
+		final int hPct = Math.max(0, Math.min(100, config.horizontalPosition()));
+		final int vPct = Math.max(0, Math.min(100, config.verticalPosition()));
+		final int x = (holderW - w) * hPct / 100;
+		final int y = (holderH - h) * vPct / 100;
 
 		// The injected client refreshes its mouse->canvas mapping only on a genuine RESIZE, not on a
 		// move. When the sidebar toggles or the window resizes, the engine shifts position while

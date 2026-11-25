@@ -8,7 +8,7 @@ RuneLite window. Built for the **Resizable – Classic** layout.
 In Resizable mode the game stretches to fill your whole window. On a large or ultrawide monitor
 that can mean a lot of mouse travel and a sprawling interface. **Letterbox** renders the game at a
 smaller size you choose and fills the surrounding space with black, giving you a compact, focused
-play area centered on screen.
+play area — centered by default, or moved wherever you like on screen.
 
 The game genuinely runs at the smaller size — the minimap, inventory, and orbs reflow to fit, and
 clicking works exactly as normal. It is **not** a zoom, a crop, or an overlay.
@@ -17,7 +17,7 @@ clicking works exactly as normal. It is **not** a zoom, a crop, or an overlay.
 
 - A smaller, focused play area on a big or ultrawide monitor — less eye and mouse travel.
 - The black surroundings cut down on visual distraction.
-- Fully configurable size, adjustable live.
+- Fully configurable size and position, adjustable live.
 
 ## How to use
 
@@ -26,6 +26,8 @@ clicking works exactly as normal. It is **not** a zoom, a crop, or an overlay.
 3. Maximize or fullscreen the RuneLite window.
 4. Open the Letterbox settings and set **Target width** and **Target height** to the play-area size
    you want.
+5. Optionally, use **Horizontal position** and **Vertical position** to move the play area — for
+   example, set Horizontal position to 100% to sit it right next to the RuneLite side panel.
 
 The play area resizes live as you change the values, and stays correctly aligned when you open side
 panels or resize the window.
@@ -36,6 +38,8 @@ panels or resize the window.
 | --- | --- | --- |
 | Target width | 1200 | Width in pixels of the play area. Clamped to the window size. |
 | Target height | 800 | Height in pixels of the play area. Clamped to the window size. |
+| Horizontal position | 50% | Left to right: 0% = left edge, 50% = centered, 100% = next to the side panel. |
+| Vertical position | 50% | Top to bottom: 0% = top edge, 50% = centered, 100% = bottom edge. |
 
 ## Notes & compatibility
 
@@ -48,7 +52,7 @@ panels or resize the window.
 RuneLite's component tree is `ClientPanel` → game engine (`canvas.getParent()`) → `Canvas`. The
 engine sizes itself from its **own** bounds and paints the canvas to fill it, so resizing the canvas
 alone only crops the frame. Letterbox resizes the **engine component** inside the `ClientPanel`,
-centered, letting the panel's existing black background show in the margins — which makes the game
+at the configured position, letting the panel's existing black background show in the margins — which makes the game
 reflow its UI and keeps clicks aligned, because the engine genuinely *is* that size.
 
 One subtlety: the injected client refreshes its mouse→canvas mapping only on a genuine resize, not
